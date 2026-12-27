@@ -1,11 +1,11 @@
-FROM ubuntu:noble
+FROM debian:trixie
 
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN ulimit -c unlimited
 
 RUN apt-get update
-RUN apt-get install -y locales gcc make lrzsz libreadline-dev net-tools vim telnetd-ssl telnet-ssl ftp file screen wget git cron ssh tini
+RUN apt-get install -y locales gcc make lrzsz libreadline-dev net-tools vim telnetd-ssl telnet-ssl ftp file screen wget git ssh tini
 RUN apt-get upgrade -y
 
 # language
@@ -28,12 +28,7 @@ RUN echo "net.ipv4.tcp_low_latency=1" >> /etc/sysctl.conf
 # enable telnet
 RUN echo "telnet stream tcp nowait root /usr/sbin/in.telnetd -z nossl" >> /etc/inetd.conf
 
-# install crontab
 WORKDIR /root
-RUN echo "0 1 * * * tar czf ~/love.tar.gz /home /etc" > crontab.txt
-# RUN echo "0 2 * * * apt-get update && apt-get upgrade -y" >> crontab.txt
-# RUN echo "0 3 1 * * kill 1" >> crontab.txt
-RUN cat crontab.txt | crontab -
 
 # build tintin
 WORKDIR /root
