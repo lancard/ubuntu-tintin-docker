@@ -5,7 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN ulimit -c unlimited
 
 RUN apt-get update
-RUN apt-get install -y locales gcc make lrzsz libreadline-dev net-tools vim telnetd-ssl telnet-ssl ftp file screen wget git ssh tini
+RUN apt-get install -y locales gcc make build-essential lrzsz libreadline-dev net-tools vim telnetd-ssl telnet-ssl ftp file screen wget git ssh tini
 RUN apt-get upgrade -y
 
 # language
