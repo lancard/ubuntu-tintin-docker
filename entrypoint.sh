@@ -5,7 +5,6 @@ ln -sf /etc-account/shadow /etc/shadow
 ln -sf /etc-account/group /etc/group
 ln -sf /etc-account/gshadow /etc/gshadow
 
-service cron start
 service openbsd-inetd start
 service ssh start
 
