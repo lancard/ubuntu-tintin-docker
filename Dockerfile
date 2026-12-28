@@ -34,7 +34,7 @@ WORKDIR /root
 WORKDIR /root
 RUN git clone https://github.com/lancard/tintin.git
 WORKDIR /root/tintin/src
-RUN ./configure
+RUN CC="gcc -fpermissive" ./configure || (cat config.log; false)
 RUN make
 RUN cp tt++ /bin/tt
 
